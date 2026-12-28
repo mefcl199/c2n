@@ -30,6 +30,31 @@
       "tag": "nightly",
       "url": "https://github.com/rustdesk/rustdesk/releases/tag/nightly",
       "notified_at": "2026-12-28T04:11:49+00:00"
+    },
+    "bggrgjqaubcoe/piliplus": {
+      "tag": "2.2.2-pre2",
+      "url": "https://github.com/bggRGjQaUbCoE/PiliPlus/releases/tag/2.2.2-pre2",
+      "notified_at": "2026-12-28T04:23:32+00:00"
+    },
+    "huancheng65/oolong": {
+      "tag": "v1.1.0-alpha.1",
+      "url": "https://github.com/HuanCheng65/Oolong/releases/tag/v1.1.0-alpha.1",
+      "notified_at": "2026-12-28T04:23:33+00:00"
+    },
+    "xiaomengxinx/mygoolapk": {
+      "tag": "v0.2.11",
+      "url": "https://github.com/XiaoMengXinX/MyGoolApk/releases/tag/v0.2.11",
+      "notified_at": "2026-12-28T04:23:33+00:00"
+    },
+    "bumblebee202111/doubean-public": {
+      "tag": "v0.15.0",
+      "url": "https://github.com/Bumblebee202111/doubean-public/releases/tag/v0.15.0",
+      "notified_at": "2026-12-28T04:23:34+00:00"
+    },
+    "metacubex/clashmetaforandroid": {
+      "tag": "v2.11.39",
+      "url": "https://github.com/MetaCubeX/ClashMetaForAndroid/releases/tag/v2.11.39",
+      "notified_at": "2026-12-28T04:23:35+00:00"
     }
   }
 }
