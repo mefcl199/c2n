@@ -10,6 +10,26 @@
       "tag": "snapshot-20261219",
       "url": "https://github.com/pbs05/ponwrt/releases/tag/snapshot-20261219",
       "notified_at": "2026-12-28T02:58:11+00:00"
+    },
+    "openlistteam/openlist": {
+      "tag": "v4.2.10",
+      "url": "https://github.com/OpenListTeam/OpenList/releases/tag/v4.2.10",
+      "notified_at": "2026-12-28T04:11:47+00:00"
+    },
+    "openlistteam/openlist-mobile": {
+      "tag": "v4.2.9.26102517",
+      "url": "https://github.com/OpenListTeam/OpenList-Mobile/releases/tag/v4.2.9.26102517",
+      "notified_at": "2026-12-28T04:11:47+00:00"
+    },
+    "xiaoyaocz/simple_live_app": {
+      "tag": "1.2.2",
+      "url": "https://github.com/xiaoyaocz/simple_live_app/releases/tag/1.2.2",
+      "notified_at": "2026-12-28T04:11:48+00:00"
+    },
+    "rustdesk/rustdesk": {
+      "tag": "nightly",
+      "url": "https://github.com/rustdesk/rustdesk/releases/tag/nightly",
+      "notified_at": "2026-12-28T04:11:49+00:00"
     }
   }
 }
