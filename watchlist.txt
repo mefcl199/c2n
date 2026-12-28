@@ -10,3 +10,8 @@ OpenListTeam/OpenList
 OpenListTeam/OpenList-Mobile
 xiaoyaocz/simple_live_app
 rustdesk/rustdesk
+bggRGjQaUbCoE/PiliPlus
+HuanCheng65/Oolong
+XiaoMengXinX/MyGoolApk
+Bumblebee202111/doubean-public
+MetaCubeX/ClashMetaForAndroid
