@@ -60,6 +60,21 @@
       "tag": "2.5.1",
       "url": "https://github.com/Predidit/Kazumi/releases/tag/2.5.1",
       "notified_at": "2026-12-28T04:32:28+00:00"
+    },
+    "coolsnowwolf/lede": {
+      "tag": "zte-zx279133-2026.12.25-18.1",
+      "url": "https://github.com/coolsnowwolf/lede/releases/tag/zte-zx279133-2026.12.25-18.1",
+      "notified_at": "2026-12-28T05:02:50+00:00"
+    },
+    "metacubex/mihomo": {
+      "tag": "v1.19.36",
+      "url": "https://github.com/MetaCubeX/mihomo/releases/tag/v1.19.36",
+      "notified_at": "2026-12-28T05:02:53+00:00"
+    },
+    "sagernet/sing-box": {
+      "tag": "v1.15.0-beta.6",
+      "url": "https://github.com/SagerNet/sing-box/releases/tag/v1.15.0-beta.6",
+      "notified_at": "2026-12-28T05:03:00+00:00"
     }
   }
 }
