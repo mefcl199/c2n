@@ -16,3 +16,6 @@ XiaoMengXinX/MyGoolApk
 Bumblebee202111/doubean-public
 MetaCubeX/ClashMetaForAndroid
 Predidit/Kazumi
+coolsnowwolf/lede
+MetaCubeX/mihomo
+SagerNet/sing-box
