@@ -6,3 +6,7 @@
 
 deepseek-ai/deepseek-harness
 pbs05/ponwrt
+OpenListTeam/OpenList
+OpenListTeam/OpenList-Mobile
+xiaoyaocz/simple_live_app
+rustdesk/rustdesk
