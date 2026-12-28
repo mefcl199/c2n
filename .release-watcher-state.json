@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "releases": {
+    "deepseek-ai/deepseek-harness": {
+      "tag": "dsh-v0.4.0-rc.1",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.0-rc.1",
+      "notified_at": "2026-12-28T02:14:55+00:00"
+    },
+    "pbs05/ponwrt": {
+      "tag": "snapshot-20261219",
+      "url": "https://github.com/pbs05/ponwrt/releases/tag/snapshot-20261219",
+      "notified_at": "2026-12-28T02:58:11+00:00"
+    }
+  }
+}

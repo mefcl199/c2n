@@ -1,0 +1,40 @@
+name: 自动清理 Actions 运行记录
+
+on:
+  schedule:
+    # 每 4 小时的第 43 分钟（UTC）清理一次，避开监听检查的整点和半点。
+    - cron: "43 */4 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "只预览将删除的运行记录，不实际删除"
+        type: boolean
+        default: false
+
+# 单独的最小权限：只读取脚本、删除本仓库的运行记录。不会读取监听列表或通知主题。
+permissions:
+  actions: write
+  contents: read
+
+# 同一时间只跑一个清理任务，避免两个清理互相删到对方正在使用的记录。
+concurrency:
+  group: github-actions-run-cleanup
+  cancel-in-progress: false
+
+jobs:
+  cleanup-runs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      # 保留最近多少条已结束的运行记录（包括失败和取消的记录）。可改为其他非负整数。
+      KEEP_RUNS: "5"
+      DRY_RUN: ${{ inputs.dry_run == true }}
+      GH_CLEANUP_TOKEN: ${{ github.token }}
+    steps:
+      - name: 检出清理脚本
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: 清理较早的 Actions 运行记录
+        run: python3 scripts/cleanup_runs.py

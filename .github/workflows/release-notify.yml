@@ -1,0 +1,87 @@
+name: 检查 GitHub Release 并推送 ntfy
+
+on:
+  schedule:
+    # 每 30 分钟检查一次：每小时的 UTC 第 0、30 分钟（北京时间整点和半点）。GitHub 的定时任务可能有延迟。
+    - cron: "0,30 * * * *"
+  push:
+    # 每次 watchlist.txt 的修改提交到默认分支后立即检查。
+    # 只匹配这一个文件，工作流自行提交状态时不会再次触发。
+    branches:
+      - main
+    paths:
+      - watchlist.txt
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "只检查并打印结果，不发送通知、不保存状态"
+        type: boolean
+        default: false
+
+# 需要写权限，才能把“已通知到哪个版本”提交回仓库。
+permissions:
+  contents: write
+
+# 同一时间只跑一个检查，避免两个任务同时推送同一个版本。
+concurrency:
+  group: github-release-ntfy
+  cancel-in-progress: false
+
+jobs:
+  check-release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      # 要关注的仓库写在仓库根目录的 watchlist.txt 中，每行一个 所有者/仓库名。
+      # true：RC/Beta 等预发布版本也通知；只接收正式版则改为 "false"。
+      INCLUDE_PRERELEASES: "true"
+      NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+      # 令牌全部是可选的：ntfy.sh 公开主题、公开目标仓库默认无需令牌。
+      # 私有目标仓库或有 API 限额问题时，才需要添加只读的 GH_API_TOKEN。
+      NTFY_TOKEN: ${{ secrets.NTFY_TOKEN }}
+      GH_API_TOKEN: ${{ secrets.GH_API_TOKEN }}
+      # 仅用于列表里恰好包含本仓库的情况；不会发给其他仓库。
+      OWN_REPO_TOKEN: ${{ github.token }}
+      DRY_RUN: ${{ inputs.dry_run == true }}
+    steps:
+      - name: 检出工作流和状态文件
+        uses: actions/checkout@v7
+
+      - name: 按监听列表检查 Release 并推送
+        id: check
+        # 允许某个仓库失败后仍先提交其他仓库的成功进度。
+        continue-on-error: true
+        run: python3 scripts/check_releases.py
+
+      - name: 提交已通知的版本
+        if: ${{ !cancelled() && env.DRY_RUN != 'true' && steps.check.outcome != 'skipped' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          STATE_FILE=".release-watcher-state.json"
+          if [ -z "$(git status --porcelain -- "$STATE_FILE")" ]; then
+            echo "状态文件没有变化，无需提交。"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- "$STATE_FILE"
+          git commit -m "chore: 记录已通知的 Release [skip ci]"
+          for attempt in 1 2 3; do
+            if git push origin "HEAD:${GITHUB_REF_NAME}"; then
+              exit 0
+            fi
+            if [ "$attempt" -lt 3 ]; then
+              echo "推送状态失败，拉取远端后重试（第 $attempt 次）。"
+              sleep $((attempt * 3))
+              git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
+            fi
+          done
+          echo "无法把状态提交推送到远端；请检查 Actions 的写权限或分支保护规则。" >&2
+          exit 1
+
+      - name: 标记本次检查失败
+        if: ${{ !cancelled() && steps.check.outcome == 'failure' }}
+        run: |
+          echo "监听列表中有仓库检查失败，请查看上面的错误日志；成功项目的状态已保存。" >&2
+          exit 1
