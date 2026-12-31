@@ -72,9 +72,9 @@
       "notified_at": "2026-12-28T05:02:53+00:00"
     },
     "sagernet/sing-box": {
-      "tag": "v1.15.0-beta.7",
-      "url": "https://github.com/SagerNet/sing-box/releases/tag/v1.15.0-beta.7",
-      "notified_at": "2026-12-28T15:35:37+00:00"
+      "tag": "v1.15.0-beta.8",
+      "url": "https://github.com/SagerNet/sing-box/releases/tag/v1.15.0-beta.8",
+      "notified_at": "2026-12-31T11:33:41+00:00"
     }
   }
 }
