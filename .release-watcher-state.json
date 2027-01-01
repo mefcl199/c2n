@@ -2,9 +2,9 @@
   "version": 1,
   "releases": {
     "deepseek-ai/deepseek-harness": {
-      "tag": "dsh-v0.4.1-alpha.1",
-      "url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.1-alpha.1",
-      "notified_at": "2026-12-29T13:48:33+00:00"
+      "tag": "dsh-v0.4.1-alpha.2",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.1-alpha.2",
+      "notified_at": "2027-01-01T10:37:28+00:00"
     },
     "pbs05/ponwrt": {
       "tag": "snapshot-20261219",
@@ -62,9 +62,9 @@
       "notified_at": "2026-12-28T13:52:02+00:00"
     },
     "coolsnowwolf/lede": {
-      "tag": "qualcommax-ipq60xx-2027.01.01-3.1",
-      "url": "https://github.com/coolsnowwolf/lede/releases/tag/qualcommax-ipq60xx-2027.01.01-3.1",
-      "notified_at": "2027-01-01T09:39:13+00:00"
+      "tag": "airoha-an7581-2027.01.01-6.1",
+      "url": "https://github.com/coolsnowwolf/lede/releases/tag/airoha-an7581-2027.01.01-6.1",
+      "notified_at": "2027-01-01T10:37:38+00:00"
     },
     "metacubex/mihomo": {
       "tag": "v1.19.36",
