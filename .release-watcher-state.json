@@ -62,9 +62,9 @@
       "notified_at": "2026-12-28T13:52:02+00:00"
     },
     "coolsnowwolf/lede": {
-      "tag": "zte-zx279133-2026.12.25-18.1",
-      "url": "https://github.com/coolsnowwolf/lede/releases/tag/zte-zx279133-2026.12.25-18.1",
-      "notified_at": "2026-12-28T05:02:50+00:00"
+      "tag": "bcm53xx-generic-2027.01.01-5.1",
+      "url": "https://github.com/coolsnowwolf/lede/releases/tag/bcm53xx-generic-2027.01.01-5.1",
+      "notified_at": "2027-01-01T08:44:49+00:00"
     },
     "metacubex/mihomo": {
       "tag": "v1.19.36",
