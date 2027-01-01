@@ -62,9 +62,9 @@
       "notified_at": "2026-12-28T13:52:02+00:00"
     },
     "coolsnowwolf/lede": {
-      "tag": "loongarch64-generic-2027.01.02-6.1",
-      "url": "https://github.com/coolsnowwolf/lede/releases/tag/loongarch64-generic-2027.01.02-6.1",
-      "notified_at": "2027-01-01T23:22:19+00:00"
+      "tag": "mvebu-cortexa72-2027.01.02-6.1",
+      "url": "https://github.com/coolsnowwolf/lede/releases/tag/mvebu-cortexa72-2027.01.02-6.1",
+      "notified_at": "2027-01-01T23:55:13+00:00"
     },
     "metacubex/mihomo": {
       "tag": "v1.19.36",
